@@ -1,0 +1,16 @@
+{
+  "workbench.colorCustomizations": {
+    "activityBar.background": "#ff7306",
+    "activityBar.foreground": "#fff",
+    "titleBar.activeBackground": "#ff7306",
+    "titleBar.activeForeground": "#fff",
+    "titleBar.inactiveBackground": "#ff7306", // background no reader quando esta sem foco o editor
+    "titleBar.inactiveForeground": "#ffffff82",
+    "editor.lineHighlightBackground": "#252032", // linha que esta o cursor
+    "list.hoverBackground": "#252032", // hover na listagem de pastas sidebar
+    "tab.activeBackground": "#252032", // background da tab ativa
+    "tab.activeForeground": "#ffffffaa", // icon da tab ativa
+    "tab.inactiveForeground": "#ffffff70", // texto as abas inativas
+    "activityBar.inactiveForeground": "#ffffff6b" // icone inativo da navibar esquerda
+  }
+}
