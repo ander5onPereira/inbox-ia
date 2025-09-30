@@ -39,6 +39,15 @@ export function useForm() {
       setResult(data);
     } catch (err: any) {
       toastError({ content: 'Ocorrerreu um erro ao enviar o email.' });
+      console.error('submit form');
+      await fetch(`${import.meta.env.VITE_API_URL}/error`, {
+        method: 'POST',
+        body: JSON.stringify(err),
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': import.meta.env.VITE_API_KEY,
+        },
+      });
       setResult(null);
     } finally {
       setLoading(false);

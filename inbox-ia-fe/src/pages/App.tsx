@@ -80,7 +80,7 @@ function App() {
         />
         <Button
           type='submit'
-          disabled={loading}
+          disabled={loading || (!file?.name && !text) ? true : false}
           className='cursor-pointer w-full'
         >
           {loading ? 'Processando...' : 'Enviar'}
