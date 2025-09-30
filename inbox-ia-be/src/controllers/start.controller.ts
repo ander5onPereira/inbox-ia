@@ -1,4 +1,10 @@
-import { API_URL, MODEL_OPENAI, OPENAI_API_KEY } from '../utils/env';
+import {
+  API_URL,
+  DISCORD_ID_CHANNEL,
+  DISCORD_ID_CHANNEL_LOG,
+  MODEL_OPENAI,
+  OPENAI_API_KEY,
+} from '../utils/env';
 import { spawn } from 'child_process';
 import { Request, Response } from 'express';
 import fs from 'fs';
@@ -6,6 +12,7 @@ import OpenAI from 'openai';
 import path from 'path';
 import { StartService } from '../services/start.service';
 import { AppError } from '../utils/AppError';
+import { sendDiscordMessage } from '../utils/DiscordClient';
 
 const openai = new OpenAI({
   baseURL: API_URL,
@@ -25,9 +32,42 @@ export const getStart = async (_: Request, res: Response) => {
     }
   }
 };
+export const postErrorFE = async (req: Request, res: Response) => {
+  try {
+    const body = req.body;
+    if (!!DISCORD_ID_CHANNEL && typeof DISCORD_ID_CHANNEL === 'string') {
+      void sendDiscordMessage(
+        DISCORD_ID_CHANNEL,
+        `📲 Erro Front End\n\`\`\`json\n${JSON.stringify(
+          body,
+          null,
+          2
+        )}\n\`\`\``
+      );
+    }
+    return res.status(201).json({ message: 'OK' });
+  } catch (err) {
+    if (err instanceof AppError) {
+      return res.status(err.statusCode).json({ message: err.message });
+    } else {
+      throw new AppError('Erro na API.', 500, 'API_FETCH_ERROR');
+    }
+  }
+};
 export const postStart = async (req: Request, res: Response) => {
   const filePath = req.file ? req.file.path : null;
   try {
+    if (
+      !!DISCORD_ID_CHANNEL_LOG &&
+      typeof DISCORD_ID_CHANNEL_LOG === 'string'
+    ) {
+      void sendDiscordMessage(
+        DISCORD_ID_CHANNEL_LOG,
+        `🔛 INFO-LOG - ${new Date().toLocaleString('pt-BR', {
+          timeZone: 'America/Sao_Paulo',
+        })}`
+      );
+    }
     const { emailText } = req.body;
 
     const scriptPath = path.join(__dirname, '../utils/nlp_preprocess.py');
@@ -57,7 +97,7 @@ export const postStart = async (req: Request, res: Response) => {
 
       try {
         const aiResponse = await openai.chat.completions.create({
-          model: MODEL_OPENAI ||'',
+          model: MODEL_OPENAI || '',
           messages: [
             {
               role: 'system',
