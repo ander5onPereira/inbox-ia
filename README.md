@@ -5,7 +5,7 @@
 <br>
 
 <p align="center">
-  <img alt="Guille" src=".github/aplication.png" width="100%">
+  <img alt="inbox-ia" src=".github/aplication.png" width="100%">
 </p>
 
 ## ✨ Tecnologias
@@ -92,3 +92,9 @@ Nosso **objetivo é automatizar a leitura e classificação desses emails** e su
 
 - `inbox-ia-fe` -> diretorio com o frontend
 - `inbox-ia-be` -> diretorio com o backend (com NodeJS)
+
+## Diagrama do projeto
+
+<p align="center">
+  <img alt="inbox-ia-diagrama" src=".github/diagrama.png" width="40%">
+</p>
