@@ -1,11 +1,16 @@
-version: "3.8"
+version: "3.9"
 
 services:
-  backend:
-    build: .
-    container_name: email-backend
+  backend-dev:
+    container_name: inboxia_backend
+    build:
+      context: .
+      target: dev
     ports:
       - "3000:3000"
     volumes:
       - .:/app
-    restart: always
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+

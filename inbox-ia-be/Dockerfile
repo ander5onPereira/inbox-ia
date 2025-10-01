@@ -1,35 +1,33 @@
-# Etapa 1: Build Node
-FROM node:18-alpine AS build
+# ======================
+# Etapa 1: Base Node + Python
+# ======================
+FROM python:3.10-slim AS base
+
+# instalar Node.js no container Python
+RUN apt-get update && apt-get install -y \
+  curl \
+  gnupg \
+  build-essential \
+  && curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+  && apt-get install -y nodejs \
+  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
+
+# instalar dependências Python
+RUN pip install --no-cache-dir nltk PyPDF2 \
+  && python -m nltk.downloader stopwords wordnet
+
+
+# ======================
+# Etapa 2: Desenvolvimento
+# ======================
+FROM base AS dev
 
 COPY package*.json ./
 RUN npm install
 
 COPY . .
-
-# Etapa 2: Runtime Node + Python
-FROM python:3.10-slim
-
-# instalar Node e dependências do sistema
-RUN apt-get update && apt-get install -y \
-  nodejs \
-  npm \
-  && rm -rf /var/lib/apt/lists/*
-
-WORKDIR /app
-
-# Copiar Node app
-COPY --from=build /app /app
-
-# Instalar dependências Node no runtime
-RUN npm install --production
-
-# Instalar dependências Python
-RUN pip install nltk PyPDF2
-
-# Baixar datasets necessários do nltk
-RUN python -m nltk.downloader stopwords wordnet
 
 EXPOSE 3000
 
